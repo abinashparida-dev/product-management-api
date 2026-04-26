@@ -2,6 +2,8 @@ package com.project.productapi.controller;
 
 import com.project.productapi.entity.Product;
 import com.project.productapi.service.ProductService;
+import jakarta.persistence.EnumType;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -21,7 +23,7 @@ public class ProductController {
     }
 
     @PostMapping("/add")
-    public ResponseEntity<?> addProduct(@RequestBody Product product){
+    public ResponseEntity<?> addProduct(@Valid @RequestBody Product product){
         Product added = prodService.addProduct(product);
         return ResponseEntity.status(201).body(added);
     }
@@ -40,6 +42,12 @@ public class ProductController {
     public ResponseEntity<Product> updateProduct(@PathVariable Long id, @RequestBody Product updateProduct){
         return ResponseEntity.ok(prodService.updateProduct(id, updateProduct));
 
+    }
+
+    @DeleteMapping("/delete/{id}")
+    public ResponseEntity<?> deleteProduct(@PathVariable Long id){
+        prodService.deleteTheProduct(id);
+        return ResponseEntity.ok("deleted...");
     }
 
 }
